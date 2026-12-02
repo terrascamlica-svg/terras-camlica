@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0A0A0A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Terra's Admin">
+    <title>Terra's Çamlıca | Rezervasyon Yönetim Paneli</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        brand: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            70% { transform: scale(1.4); opacity: 0; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .live-dot::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 9999px;
+            background: #22c55e;
+            animation: pulseRing 1.8s infinite;
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 text-neutral-900 font-sans antialiased min-h-screen">
+
+    <!-- YÖNETİCİ GİRİŞ EKRANI -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-neutral-950">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 shadow-2xl border border-neutral-800 space-y-6 fade-in">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center justify-center text-neutral-950 mb-1">
+                    <span class="font-brand text-2xl font-semibold tracking-tight">Terra’s</span>
+                    <span class="mx-2.5 w-[1.5px] h-6 bg-neutral-950 inline-block"></span>
+                    <span class="font-brand text-2xl font-normal tracking-tight">Çamlıca</span>
+                </div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">Yönetim & Rezervasyon Paneli</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-pin" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2">
+                        Yönetici Erişim Şifresi
+                    </label>
+                    <input type="password" id="admin-pin" inputmode="numeric" required placeholder="•••••"
+                        class="w-full px-4 py-3.5 rounded-xl border border-neutral-300 text-center text-lg tracking-[0.35em] font-bold focus:outline-none focus:border-neutral-950 transition">
+                </div>
+                <p id="login-error" class="hidden text-xs text-red-600 text-center font-medium">
+                    Hatalı şifre girdiniz. Lütfen tekrar deneyin.
+                </p>
+                <button type="submit" class="w-full bg-neutral-950 text-white py-4 rounded-xl text-sm font-semibold hover:bg-neutral-800 transition flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Panele Giriş Yap</span>
+                </button>
+            </form>
+
+            <div class="pt-2 border-t border-neutral-100 text-center">
+                <p class="text-[11px] text-neutral-400">
+                    Canlı Firebase Veritabanı • Çamlıca, Nilüfer/Bursa
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANA YÖNETİM PANELİ -->
+    <div id="admin-dashboard" class="hidden pb-20">
+        <!-- ÜST SABİT BAR -->
+        <header class="sticky top-0 z-30 bg-neutral-950 text-white border-b border-neutral-800 shadow-md">
+            <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="inline-flex items-center select-none">
+                        <span class="font-brand text-lg font-medium tracking-tight">Terra’s</span>
+                        <span class="mx-2 w-[1.5px] h-4 bg-white/70 inline-block"></span>
+                        <span class="font-brand text-lg font-normal tracking-tight">Çamlıca</span>
+                    </div>
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-neutral-900 border border-neutral-700 px-2.5 py-1 rounded-full text-emerald-400 font-medium">
+                        <span class="relative w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+                        Canlı Bağlantı
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" id="sound-toggle-btn" onclick="toggleSoundAlert()" title="Bildirim Sesi"
+                        class="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-emerald-400 hover:bg-neutral-800 transition flex items-center gap-1.5 text-xs">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Ses Açık</span>
+                    </button>
+                    <button type="button" onclick="testNotificationSound()" title="Zil Testi"
+                        class="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-800 transition text-xs">
+                        <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="handleLogout()" title="Çıkış Yap"
+                        class="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-red-400 hover:bg-neutral-800 transition">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ÖZET İSTATİSTİK KARTLARI -->
+        <div class="max-w-5xl mx-auto px-4 pt-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-neutral-200 shadow-sm">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Toplam Talep</span>
+                    <p id="stat-total" class="text-2xl font-bold text-neutral-950 mt-1">0</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 shadow-sm">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Bekleyen</span>
+                    <p id="stat-pending" class="text-2xl font-bold text-amber-900 mt-1">0</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 shadow-sm">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">Onaylanan</span>
+                    <p id="stat-approved" class="text-2xl font-bold text-emerald-900 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-neutral-200 shadow-sm">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Reddedilen</span>
+                    <p id="stat-rejected" class="text-2xl font-bold text-neutral-700 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- FİLTRE SEKMELERİ VE ARAMA -->
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <button type="button" onclick="setFilter('Tümü')" data-filter="Tümü"
+                        class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-950 text-white transition whitespace-nowrap">
+                        Tümü
+                    </button>
+                    <button type="button" onclick="setFilter('Beklemede')" data-filter="Beklemede"
+                        class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:border-neutral-950 transition whitespace-nowrap">
+                        Beklemede
+                    </button>
+                    <button type="button" onclick="setFilter('Onaylandı')" data-filter="Onaylandı"
+                        class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:border-neutral-950 transition whitespace-nowrap">
+                        Onaylandı
+                    </button>
+                    <button type="button" onclick="setFilter('Reddedildi')" data-filter="Reddedildi"
+                        class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:border-neutral-950 transition whitespace-nowrap">
+                        Reddedildi
+                    </button>
+                </div>
+
+                <div class="relative w-full sm:w-64">
+                    <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="renderReservations()" placeholder="İsim, telefon veya kod ara..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-neutral-200 text-xs focus:outline-none focus:border-neutral-950 transition">
+                </div>
+            </div>
+
+            <!-- REZERVASYON LİSTESİ -->
+            <div id="reservations-list" class="mt-5 space-y-4">
+                <div class="bg-white rounded-2xl border border-neutral-200 p-10 text-center text-sm text-neutral-500">
+                    Rezervasyonlar yükleniyor...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SİLME ONAY MODALI -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xs w-full p-6 border border-neutral-950 shadow-2xl text-center space-y-4 fade-in">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-base text-neutral-950">Kaydı Silmek İstiyor musunuz?</h3>
+                <p class="text-xs text-neutral-500 mt-1">Bu rezervasyon kaydı veritabanından kalıcı olarak silinecektir.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="closeDeleteModal()" class="py-2.5 rounded-xl border border-neutral-300 text-xs font-semibold text-neutral-700 hover:bg-neutral-100">
+                    Vazgeç
+                </button>
+                <button type="button" onclick="confirmDeleteReservation()" class="py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">
+                    Evet, Sil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BİLDİRİM ALANI -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+    <!-- FIREBASE & ADMIN PANEL MANTIĞI -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Terra's Çamlıca Google Firebase Konfigürasyonu
+        const firebaseConfig = {
+            apiKey: "AIzaSyCocGhaNTEZAq53XeOkDEH5oQE64dTNrWk",
+            authDomain: "terras-camlica.firebaseapp.com",
+            projectId: "terras-camlica",
+            storageBucket: "terras-camlica.firebasestorage.app",
+            messagingSenderId: "694890432354",
+            appId: "1:694890432354:web:2168020b590de317808e3b",
+            measurementId: "G-6RYE2BKDQ7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Yönetici Giriş Şifresi (Bursa Nilüfer Posta Kodu: 16110)
+        const ADMIN_PIN = "16110";
+        const AUTH_SESSION_KEY = "terras_admin_logged_in_v1";
+
+        let allReservations = [];
+        let currentFilter = "Tümü";
+        let soundEnabled = true;
+        let isInitialLoad = true;
+        let knownDocIds = new Set();
+        let pendingDeleteId = null;
+        let unsubscribeSnapshot = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem(AUTH_SESSION_KEY) === "true") {
+                unlockDashboard();
+            }
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pinInput = document.getElementById('admin-pin');
+            const errText = document.getElementById('login-error');
+
+            if (pinInput.value.trim() === ADMIN_PIN) {
+                errText.classList.add('hidden');
+                sessionStorage.setItem(AUTH_SESSION_KEY, "true");
+                unlockDashboard();
+            } else {
+                errText.classList.remove('hidden');
+                pinInput.value = '';
+                pinInput.focus();
+            }
+        }
+        window.handleAdminLogin = handleAdminLogin;
+
+        function handleLogout() {
+            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('admin-pin').value = '';
+        }
+        window.handleLogout = handleLogout;
+
+        function unlockDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            startListeningReservations();
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        // Firestore Veritabanını Gerçek Zamanlı Dinle
+        function startListeningReservations() {
+            const colRef = collection(db, "reservations");
+            unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+                const items = [];
+                let hasNewArrival = false;
+
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    items.push({
+                        docId: docSnap.id,
+                        ...data
+                    });
+
+                    if (!isInitialLoad && !knownDocIds.has(docSnap.id)) {
+                        hasNewArrival = true;
+                    }
+                    knownDocIds.add(docSnap.id);
+                });
+
+                // Tarihe göre en yeni üstte olacak şekilde sırala
+                items.sort((a, b) => {
+                    const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+                    const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+                    return tB - tA;
+                });
+
+                allReservations = items;
+                updateStats();
+                renderReservations();
+
+                if (hasNewArrival) {
+                    showToast("🔔 Yeni bir rezervasyon talebi geldi!");
+                    if (soundEnabled) playBellSound();
+                }
+
+                isInitialLoad = false;
+            }, (error) => {
+                console.error("Firestore dinleme hatası:", error);
+                showToast("Veritabanı bağlantı hatası oluştu.");
+            });
+        }
+
+        function updateStats() {
+            const total = allReservations.length;
+            const pending = allReservations.filter(r => (r.status || 'Beklemede') === 'Beklemede').length;
+            const approved = allReservations.filter(r => r.status === 'Onaylandı').length;
+            const rejected = allReservations.filter(r => r.status === 'Reddedildi').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-approved').textContent = approved;
+            document.getElementById('stat-rejected').textContent = rejected;
+        }
+
+        function setFilter(filterName) {
+            currentFilter = filterName;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterName) {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-950 text-white transition whitespace-nowrap";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-neutral-700 border border-neutral-200 hover:border-neutral-950 transition whitespace-nowrap";
+                }
+            });
+            renderReservations();
+        }
+        window.setFilter = setFilter;
+
+        function renderReservations() {
+            const container = document.getElementById('reservations-list');
+            const searchTerm = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+
+            const filtered = allReservations.filter(item => {
+                const status = item.status || 'Beklemede';
+                const matchesFilter = currentFilter === 'Tümü' || status === currentFilter;
+                const matchesSearch = !searchTerm ||
+                    (item.fullName || '').toLowerCase().includes(searchTerm) ||
+                    (item.phone || '').toLowerCase().includes(searchTerm) ||
+                    (item.code || '').toLowerCase().includes(searchTerm);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-neutral-200 p-12 text-center space-y-2">
+                        <p class="text-sm font-semibold text-neutral-800">Kayıt Bulunamadı</p>
+                        <p class="text-xs text-neutral-500">Seçili filtreye uygun rezervasyon talebi bulunmuyor.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const status = item.status || 'Beklemede';
+                let badgeClass = "bg-amber-100 text-amber-900 border-amber-200";
+                if (status === 'Onaylandı') badgeClass = "bg-emerald-100 text-emerald-900 border-emerald-200";
+                if (status === 'Reddedildi') badgeClass = "bg-red-100 text-red-900 border-red-200";
+
+                const waLink = buildWhatsAppUrl(item);
+                const telLink = `tel:${(item.phone || '').replace(/\s+/g, '')}`;
+
+                return `
+                    <div class="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-6 shadow-xs hover:border-neutral-400 transition fade-in">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-neutral-100">
+                            <div>
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neutral-950 text-white">#${escapeHtml(item.code || 'TRC')}</span>
+                                    <h3 class="text-base font-bold text-neutral-950">${escapeHtml(item.fullName || 'İsimsiz Misafir')}</h3>
+                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(status)}</span>
+                                </div>
+                                <p class="text-xs text-neutral-500 mt-1">
+                                    Konsept: <strong class="text-neutral-800">${escapeHtml(item.content || '-')}</strong> • 
+                                    Kişi: <strong class="text-neutral-800">${escapeHtml(item.guests || '-')}</strong>
+                                </p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-neutral-950 bg-neutral-100 px-3 py-1.5 rounded-xl">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    ${escapeHtml(formatDateTR(item.date))} • ${escapeHtml(item.time || '-')}
+                                </span>
+                            </div>
+                        </div>
+
+                        ${item.notes ? `
+                            <div class="mt-3.5 p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-700">
+                                <span class="font-bold text-neutral-950">Müşteri Notu:</span> ${escapeHtml(item.notes)}
+                            </div>
+                        ` : ''}
+
+                        <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5">
+                            <!-- İletişim & WhatsApp Butonları -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="${telLink}" class="px-3.5 py-2 rounded-xl border border-neutral-300 text-xs font-semibold text-neutral-800 hover:border-neutral-950 transition inline-flex items-center gap-1.5">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                    <span>${escapeHtml(item.phone || '')}</span>
+                                </a>
+                                <a href="${waLink}" target="_blank" rel="noopener noreferrer" onclick="updateReservationStatus('${item.docId}', 'Onaylandı', true)"
+                                    class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition inline-flex items-center gap-1.5 shadow-xs">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    <span>WhatsApp Onay Gönder</span>
+                                </a>
+                            </div>
+
+                            <!-- Durum Güncelleme Butonları -->
+                            <div class="flex items-center gap-2">
+                                ${status !== 'Onaylandı' ? `
+                                    <button type="button" onclick="updateReservationStatus('${item.docId}', 'Onaylandı')"
+                                        class="px-3.5 py-2 rounded-xl bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition inline-flex items-center gap-1">
+                                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                        <span>Onayla</span>
+                                    </button>
+                                ` : ''}
+                                ${status !== 'Reddedildi' ? `
+                                    <button type="button" onclick="updateReservationStatus('${item.docId}', 'Reddedildi')"
+                                        class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100 transition inline-flex items-center gap-1">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                        <span>Reddet</span>
+                                    </button>
+                                ` : ''}
+                                <button type="button" onclick="openDeleteModal('${item.docId}')" title="Kaydı Sil"
+                                    class="p-2 rounded-xl border border-neutral-200 text-neutral-400 hover:text-red-600 hover:border-red-200 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+        window.renderReservations = renderReservations;
+
+        async function updateReservationStatus(docId, newStatus, silent = false) {
+            try {
+                const docRef = doc(db, "reservations", docId);
+                await updateDoc(docRef, { status: newStatus });
+                if (!silent) {
+                    showToast(`Rezervasyon durumu "${newStatus}" olarak güncellendi.`);
+                }
+            } catch (err) {
+                console.error("Durum güncelleme hatası:", err);
+                showToast("Güncelleme sırasında bir hata oluştu.");
+            }
+        }
+        window.updateReservationStatus = updateReservationStatus;
+
+        function openDeleteModal(docId) {
+            pendingDeleteId = docId;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+        window.openDeleteModal = openDeleteModal;
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+        window.closeDeleteModal = closeDeleteModal;
+
+        async function confirmDeleteReservation() {
+            if (!pendingDeleteId) return;
+            try {
+                await deleteDoc(doc(db, "reservations", pendingDeleteId));
+                showToast("Rezervasyon kaydı silindi.");
+            } catch (err) {
+                console.error("Silme hatası:", err);
+                showToast("Silme işlemi başarısız oldu.");
+            } finally {
+                closeDeleteModal();
+            }
+        }
+        window.confirmDeleteReservation = confirmDeleteReservation;
+
+        // Müşteriye Özel Kurumsal WhatsApp Onay Mesajı Oluşturucu
+        function buildWhatsAppUrl(item) {
+            let cleanPhone = (item.phone || '').replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) {
+                cleanPhone = '90' + cleanPhone.slice(1);
+            } else if (cleanPhone.length === 10) {
+                cleanPhone = '90' + cleanPhone;
+            }
+
+            const message = `Sayın ${item.fullName},\n\nTerra’s Çamlıca Kafe & Restaurant (${item.content}) rezervasyon talebiniz ONAYLANMIŞTIR.\n\n📅 Tarih: ${formatDateTR(item.date)}\n⏰ Saat: ${item.time}\n👥 Kişi Sayısı: ${item.guests}\n🔖 Rezervasyon Kodu: #${item.code}\n\n📍 Adres: Çamlıca, 75. Yıl Cumhuriyet Cd. No:9/bB, 16110 Nilüfer/Bursa\n\nSizleri ağırlamaktan mutluluk duyarız.`;
+            return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Web Audio API ile Harici Dosya Gerektirmeyen Bildirim Zili
+        function playBellSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                [880, 1174.66].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                    gain.gain.setValueAtTime(0.18, now + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.55);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.14);
+                    osc.stop(now + idx * 0.14 + 0.6);
+                });
+            } catch (e) {
+                console.warn("Ses çalınamadı:", e);
+            }
+        }
+
+        function testNotificationSound() {
+            playBellSound();
+            showToast("Bildirim zili test edildi.");
+        }
+        window.testNotificationSound = testNotificationSound;
+
+        function toggleSoundAlert() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            if (soundEnabled) {
+                btn.className = "p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-emerald-400 hover:bg-neutral-800 transition flex items-center gap-1.5 text-xs";
+                btn.innerHTML = `<i data-lucide="volume-2" class="w-4 h-4"></i><span class="hidden sm:inline">Ses Açık</span>`;
+                playBellSound();
+            } else {
+                btn.className = "p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-500 hover:bg-neutral-800 transition flex items-center gap-1.5 text-xs";
+                btn.innerHTML = `<i data-lucide="volume-x" class="w-4 h-4"></i><span class="hidden sm:inline">Ses Kapalı</span>`;
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+        window.toggleSoundAlert = toggleSoundAlert;
+
+        function formatDateTR(dateStr) {
+            if (!dateStr) return '-';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+            const mIndex = parseInt(parts[1], 10) - 1;
+            return `${parts[2]} ${months[mIndex] || parts[1]} ${parts[0]}`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-neutral-950 text-white border border-neutral-700 px-5 py-3.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5 fade-in';
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+        window.showToast = showToast;
+    </script>
+</body>
+</html>
