@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra's Çamlıca | Kafe & Restaurant — Nilüfer / Bursa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Kurumsal Serif) & Plus Jakarta Sans (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',
+                            dark: '#171717',
+                            gray: '#737373',
+                            light: '#F8F8F8',
+                            border: '#E5E5E5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Monokrom Kurumsal Stil */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F8F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0A0A0A;
+            border-radius: 3px;
+        }
+        /* Rezervasyon İçeriği Seçim Kartları */
+        .radio-card:checked + div {
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+            border-color: #0A0A0A;
+            box-shadow: 0 10px 25px -5px rgba(10, 10, 10, 0.25);
+        }
+        .radio-card:checked + div .card-sub {
+            color: #D4D4D4;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-brand-black selection:bg-brand-black selection:text-white">
+
+    <!-- ÜST BİLGİ BARI (Çalışma Saatleri & Konum & Doğrudan Rezervasyon) -->
+    <div class="bg-brand-black text-white text-[11px] tracking-wider py-2.5 px-4 border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    HER GÜN: 09.00 – 02.00
+                </span>
+                <span class="hidden md:inline text-neutral-600">|</span>
+                <span class="hidden md:inline text-neutral-300">Nilüfer / Bursa</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+905400837727" class="hover:text-neutral-300 transition flex items-center gap-1.5 font-medium">
+                    <i data-lucide="phone" class="w-3 h-3"></i>
+                    <span>+90 540 083 77 27</span>
+                </a>
+                <span class="text-neutral-600">|</span>
+                <a href="https://www.instagram.com/terrascamlica/" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-300 transition flex items-center gap-1.5 font-medium">
+                    <i data-lucide="instagram" class="w-3 h-3"></i>
+                    <span>@terrascamlica</span>
+                </a>
+                <span class="hidden sm:inline text-neutral-600">|</span>
+                <a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex hover:text-neutral-300 transition items-center gap-1.5 font-medium">
+                    <i data-lucide="book-open" class="w-3 h-3"></i>
+                    <span>Dijital Menü</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANA NAVİGASYON BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+            
+            <!-- MARKA LOGOSU (Özel SVG Amblem + Wordmark veya Yüklenen Özel Logo) -->
+            <a href="#" onclick="switchView('customer')" class="flex items-center group focus:outline-none">
+                <div class="brand-logo-slot" data-theme="light"></div>
+            </a>
+
+            <!-- Müşteri Menü Linkleri -->
+            <nav id="customer-nav-links" class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+                <a href="#hakkimizda" class="hover:text-brand-black transition">Kurumsal</a>
+                <a href="#deneyimler" class="hover:text-brand-black transition">Deneyimler</a>
+                <a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer" class="hover:text-brand-black transition inline-flex items-center gap-1.5">
+                    <span>Menü</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#rezervasyon" class="hover:text-brand-black transition">Rezervasyon</a>
+                <a href="#iletisim" class="hover:text-brand-black transition">İletişim &amp; Konum</a>
+            </nav>
+
+            <!-- Sağ Aksiyon Butonları -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://www.instagram.com/terrascamlica/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @terrascamlica" class="p-2.5 border border-neutral-300 text-brand-black rounded-lg hover:border-brand-black transition inline-flex items-center justify-center">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                </a>
+
+                <a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-4 py-2.5 text-xs font-semibold uppercase tracking-wider border border-neutral-300 text-brand-black rounded-lg hover:border-brand-black transition items-center gap-2">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Menüyü İncele</span>
+                </a>
+
+                <a href="#rezervasyon" id="nav-quick-res-btn" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider bg-brand-black text-white rounded-lg hover:bg-neutral-800 transition flex items-center gap-2 shadow-sm">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    <span>Masa Ayırt</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. BÖLÜM: MÜŞTERİ GÖRÜNÜMÜ (KURUMSAL WEB SİTESİ & REZERVASYON FORMU) -->
+    <!-- ===================================================================== -->
+    <main id="customer-view" class="flex-grow">
+
+        <!-- HERO SECTION -->
+        <section id="hakkimizda" class="relative border-b border-brand-border bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Sol Metin ve Kurumsal Tanıtım -->
+                    <div class="lg:col-span-7 space-y-7">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-300 bg-neutral-50 text-xs font-medium text-neutral-800">
+                            <span class="w-2 h-2 rounded-full bg-brand-black"></span>
+                            <span>Çamlıca, Nilüfer / Bursa &bull; Her Gün 09.00 – 02.00</span>
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-brand-black leading-[1.08]">
+                            Bursa’nın Eşsiz Manzarasına Karşı Kusursuz Hizmet ve Seçkin Lezzetler.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed font-normal">
+                            Terra’s Çamlıca’da şehrin panoramik manzarası eşliğinde; profesyonel servis anlayışımız, özenle hazırlanan menümüz ve ferah teras atmosferimizle her anınızı özel kılıyoruz.
+                        </p>
+
+                        <div class="pt-1 flex flex-wrap items-center gap-3.5">
+                            <a href="#rezervasyon" class="px-7 py-4 bg-brand-black text-white text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-neutral-800 transition inline-flex items-center gap-3 shadow-md">
+                                <span>Hemen Rezervasyon Yap</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer" class="px-6 py-4 border border-brand-black text-brand-black text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-neutral-100 transition inline-flex items-center gap-2.5">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                                <span>Dijital Menü</span>
+                            </a>
+                            <a href="https://www.instagram.com/terrascamlica/" target="_blank" rel="noopener noreferrer" class="px-5 py-4 border border-neutral-300 text-brand-black text-xs sm:text-sm font-bold uppercase tracking-widest rounded-xl hover:border-brand-black transition inline-flex items-center gap-2">
+                                <i data-lucide="instagram" class="w-4 h-4"></i>
+                                <span>Instagram</span>
+                            </a>
+                        </div>
+
+                        <!-- Kurumsal Bilgi Şeridi -->
+                        <div class="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-brand-border">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block">Çalışma Saatleri</span>
+                                <p class="font-display text-2xl font-bold text-brand-black mt-0.5">09.00 – 02.00</p>
+                                <p class="text-xs text-neutral-500">Haftanın Her Günü Açık</p>
+                    <!-- Sağ Monokrom Vitrin Kartı (Sürekli Dönen Video & Yerel Video Seçici) -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-2xl overflow-hidden border border-brand-black bg-brand-black shadow-2xl h-[500px] group">
+                            <!-- Kesintisiz Sinematik Hareketli Arka Plan (Harici video engellense bile her zaman oynar) -->
+                            <canvas id="terrace-motion-canvas" class="absolute inset-0 w-full h-full object-cover"></canvas>
+
+                            <!-- Kullanıcının Kendi Videosunu Oynatacağı Video Katmanı -->
+                            <video 
+                                id="showcase-video"
+                                autoplay 
+                                loop 
+                                muted 
+                                playsinline 
+                                class="hidden relative z-10 w-full h-full object-cover grayscale contrast-125 opacity-95"
+                            ></video>
+
+                            <!-- Üst Köşe Logo Rozeti -->
+                            <div class="absolute top-5 left-5 bg-black/80 backdrop-blur-md border border-white/20 px-4 py-2.5 rounded-xl z-20">
+                                <div class="brand-logo-slot" data-theme="dark" data-compact="true"></div>
+                            </div>
+
+                            <!-- Sağ Üst Köşe: Kendi Videonu Seç Butonu (Önizlemede Anında Test İçin) -->
+                            <label for="local-video-picker" class="absolute top-5 right-5 z-20 cursor-pointer bg-white/95 hover:bg-white text-brand-black px-3.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5 transition">
+                                <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                                <span>Videonu Seç</span>
+                                <input type="file" id="local-video-picker" accept="video/*" class="hidden" onchange="loadLocalShowcaseVideo(event)">
+                            </label>
+
+                            <div class="absolute inset-0 z-20 bg-gradient-to-t from-black via-black/45 to-transparent flex flex-col justify-end p-8 text-white pointer-events-none">
+                                <span class="text-[11px] uppercase tracking-[0.25em] text-neutral-300 mb-2">Bursa Manzaralı Teras Deneyimi</span>
+                                <h3 class="font-display text-3xl font-bold leading-tight">Gün Batımından Geceye Eşsiz Atmosfer</h3>
+                                <p class="text-xs text-neutral-300 mt-2.5 leading-relaxed">
+                                    Aracı platformlara gerek kalmadan; kahvaltı, akşam yemeği, doğum günü kutlaması veya çay-kahve buluşmalarınız için masanızı doğrudan ayırtın.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DENEYİMLERİMİZ / REZERVASYON İÇERİKLERİ -->
+        <section id="deneyimler" class="py-20 bg-brand-light border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-neutral-500">Hizmet Konseptlerimiz</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black mt-2">Ziyaret Amacınızı Seçin</h2>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <p class="text-sm text-neutral-600 max-w-md">
+                            İlgilendiğiniz konsepte tıklayarak rezervasyon formunda otomatik işaretleyebilir veya güncel menümüzü inceleyebilirsiniz.
+                        </p>
+                        <a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 bg-brand-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition inline-flex items-center justify-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>Tüm Menüyü Gör</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Kart 1: Kahvaltı -->
+                    <div onclick="selectConceptAndScroll('Kahvaltı')" class="cursor-pointer group bg-white border border-brand-border rounded-2xl p-7 hover:border-brand-black hover:shadow-xl transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-neutral-100 group-hover:bg-brand-black group-hover:text-white flex items-center justify-center transition mb-6">
+                                <i data-lucide="croissant" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-brand-black">Kahvaltı</h3>
+                            <p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                                Taze fırın ürünleri, zengin yöresel lezzetler ve demleme çay eşliğinde güne keyifli bir başlangıç.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-black">
+                            <span>09.00 – 17.00</span>
+                            <span class="group-hover:translate-x-1 transition">Seç &rarr;</span>
+                        </div>
+                    </div>
+
+                    <!-- Kart 2: Akşam Yemeği -->
+                    <div onclick="selectConceptAndScroll('Akşam Yemeği')" class="cursor-pointer group bg-white border border-brand-border rounded-2xl p-7 hover:border-brand-black hover:shadow-xl transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-neutral-100 group-hover:bg-brand-black group-hover:text-white flex items-center justify-center transition mb-6">
+                                <i data-lucide="utensils" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-brand-black">Akşam Yemeği</h3>
+                            <p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                                Şefimizin özenle hazırladığı ana yemekler, özel başlangıçlar ve dingin akşam atmosferi.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-black">
+                            <span>14.00 – 01.00</span>
+                            <span class="group-hover:translate-x-1 transition">Seç &rarr;</span>
+                        </div>
+                    </div>
+
+                    <!-- Kart 3: Doğum Günü -->
+                    <div onclick="selectConceptAndScroll('Doğum Günü')" class="cursor-pointer group bg-white border border-brand-border rounded-2xl p-7 hover:border-brand-black hover:shadow-xl transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-neutral-100 group-hover:bg-brand-black group-hover:text-white flex items-center justify-center transition mb-6">
+                                <i data-lucide="cake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-brand-black">Doğum Günü</h3>
+                            <p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                                Özel günleriniz için masa düzenlemesi, pasta servisi organizasyonu ve kalabalık grup ağırlama.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-black">
+                            <span>Özel Kutlama</span>
+                            <span class="group-hover:translate-x-1 transition">Seç &rarr;</span>
+                        </div>
+                    </div>
+
+                    <!-- Kart 4: Çay & Kahve -->
+                    <div onclick="selectConceptAndScroll('Çay & Kahve')" class="cursor-pointer group bg-white border border-brand-border rounded-2xl p-7 hover:border-brand-black hover:shadow-xl transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-neutral-100 group-hover:bg-brand-black group-hover:text-white flex items-center justify-center transition mb-6">
+                                <i data-lucide="coffee" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-brand-black">Çay &amp; Kahve</h3>
+                            <p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                                Nitelikli kahve çekirdekleri, taze demlenmiş çaylar ve günlük el yapımı tatlı eşlikçileri.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-black">
+                            <span>09.00 – 02.00</span>
+                            <span class="group-hover:translate-x-1 transition">Seç &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REZERVASYON FORMU BÖLÜMÜ -->
+        <section id="rezervasyon" class="py-20 bg-white border-b border-brand-border">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <div class="inline-flex justify-center mb-4">
+                        <div class="brand-logo-slot" data-theme="light" data-compact="true"></div>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-brand-black">Online Rezervasyon Formu</h2>
+                    <p class="text-sm sm:text-base text-neutral-600 mt-3 max-w-xl mx-auto">
+                        Aşağıdaki soruları doldurduğunuzda rezervasyon talebiniz doğrudan işletme yönetim panelimize düşer ve ekibimiz tarafından onaylanır.
+                    </p>
+                </div>
+
+                <!-- Kurumsal Siyah Çerçeveli Form Kartı -->
+                <div class="bg-white border-2 border-brand-black rounded-2xl p-6 sm:p-10 shadow-sm">
+                    <form id="reservation-form" onsubmit="handleReservationSubmit(event)" class="space-y-8">
+                        
+                        <!-- 1. Rezervasyon İçeriği -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-black mb-3">
+                                1. Rezervasyon İçeriği <span class="text-neutral-400">*</span>
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content" value="Kahvaltı" class="sr-only radio-card" required>
+                                    <div class="border border-neutral-300 rounded-xl p-4 text-center transition hover:border-brand-black">
+                                        <i data-lucide="croissant" class="w-5 h-5 mx-auto mb-2"></i>
+                                        <span class="text-xs font-bold block">Kahvaltı</span>
+                                        <span class="card-sub text-[10px] text-neutral-500 block mt-0.5">Serpme / Tabak</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content" value="Akşam Yemeği" class="sr-only radio-card" checked>
+                                    <div class="border border-neutral-300 rounded-xl p-4 text-center transition hover:border-brand-black">
+                                        <i data-lucide="utensils" class="w-5 h-5 mx-auto mb-2"></i>
+                                        <span class="text-xs font-bold block">Akşam Yemeği</span>
+                                        <span class="card-sub text-[10px] text-neutral-500 block mt-0.5">A La Carte</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content" value="Doğum Günü" class="sr-only radio-card">
+                                    <div class="border border-neutral-300 rounded-xl p-4 text-center transition hover:border-brand-black">
+                                        <i data-lucide="cake" class="w-5 h-5 mx-auto mb-2"></i>
+                                        <span class="text-xs font-bold block">Doğum Günü</span>
+                                        <span class="card-sub text-[10px] text-neutral-500 block mt-0.5">Özel Kutlama</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content" value="Çay & Kahve" class="sr-only radio-card">
+                                    <div class="border border-neutral-300 rounded-xl p-4 text-center transition hover:border-brand-black">
+                                        <i data-lucide="coffee" class="w-5 h-5 mx-auto mb-2"></i>
+                                        <span class="text-xs font-bold block">Çay &amp; Kahve</span>
+                                        <span class="card-sub text-[10px] text-neutral-500 block mt-0.5">Tatlı &amp; İçecek</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2. İsim Soyisim & Telefon -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-brand-black mb-2">
+                                    2. İsim Soyisim <span class="text-neutral-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-400">
+                                        <i data-lucide="user" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="text" id="fullName" name="fullName" required placeholder="Adınız ve Soyadınız"
+                                        class="w-full pl-10 pr-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm text-brand-black focus:bg-white focus:outline-none focus:border-brand-black transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-brand-black mb-2">
+                                    3. Telefon Numarası <span class="text-neutral-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-400">
+                                        <i data-lucide="phone" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="tel" id="phone" name="phone" required placeholder="05XX XXX XX XX"
+                                        class="w-full pl-10 pr-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm text-brand-black focus:bg-white focus:outline-none focus:border-brand-black transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Tarih, Saat (09.00 - 02.00 uyumlu) ve Kişi Sayısı -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <div>
+                                <label for="resDate" class="block text-xs font-bold uppercase tracking-wider text-brand-black mb-2">
+                                    4. Tarih <span class="text-neutral-400">*</span>
+                                </label>
+                                <input type="date" id="resDate" name="resDate" required
+                                    class="w-full px-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm text-brand-black focus:bg-white focus:outline-none focus:border-brand-black transition">
+                            </div>
+
+                            <div>
+                                <label for="resTime" class="block text-xs font-bold uppercase tracking-wider text-brand-black mb-2">
+                                    5. Saat (09.00 – 02.00) <span class="text-neutral-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-400">
+                                        <i data-lucide="clock" class="w-4 h-4"></i>
+                                    </span>
+                                    <input type="text" id="resTime" name="resTime" required placeholder="Örn: 19:30"
+                                        class="w-full pl-10 pr-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm text-brand-black focus:bg-white focus:outline-none focus:border-brand-black transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="guestCount" class="block text-xs font-bold uppercase tracking-wider text-brand-black mb-2">
+                                    6. Kişi Sayısı <span class="text-neutral-400">*</span>
+                                </label>
+                                <select id="guestCount" name="guestCount" required
+                                    class="w-full px-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded-xl text-sm text-brand-black focus:bg-white focus:outline-none focus:border-brand-black transition">
+                                    <option value="1 Kişi">1 Kişi</option>
+                                    <option value="2 Kişi" selected>2 Kişi</option>
+                                    <option value="3 Kişi">3 Kişi</option>
+                                    <option value="4 Kişi">4 Kişi</option>
+                                    <option value="5 Kişi">5 Kişi</option>
+                                    <option value="6 Kişi">6 Kişi</option>
+                                    <option value="7-10 Kişi (Grup)">7-10 Kişi (Grup)</option>
+                                    <option value="10-15 Kişi (Özel Masa)">10-15 Kişi (Özel Masa)</option>
+                                    <option value="15+ Kişi (Organizasyon)">15+ Kişi (Organizasyon)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 4. Özel Not / İstek -->
+                        <div>
+                            <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-brand-black mb-2">
+                                7. Özel Notunuz / Masa Tercihi <span class="text-neutral-400 font-normal">(İsteğe Bağlı)</span>
+                            </label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Doğum günü pastası notu, bahçe/iç mekan tercihi veya özel isteklerinizi buraya yazabilirsiniz..."
+                                class="w-full px-4 py-3 bg-neutral-50 border border-neutral-300 rounded-xl text-sm text-brand-black focus:bg-white focus:outline-none focus:border-brand-black transition"></textarea>
+                        </div>
+
+                        <!-- Gönder Butonu -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full py-4 bg-brand-black text-white text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-neutral-800 transition flex items-center justify-center gap-3 shadow-md">
+                                <span>Rezervasyon Talebini Gönder</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                            <p class="text-[11px] text-neutral-500 text-center mt-3">
+                                Talebiniz doğrudan Terra's Çamlıca yönetimine iletilir. Onay için <strong>+90 540 083 77 27</strong> hattımız üzerinden sizinle iletişime geçilecektir.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- İLETİŞİM & KONUM KARTI -->
+        <section id="iletisim" class="py-16 bg-brand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white border border-brand-border rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-neutral-500">Bize Ulaşın</span>
+                        <h3 class="font-display text-3xl sm:text-4xl font-bold text-brand-black">Nilüfer / Bursa'daki Adresimiz</h3>
+                        <p class="text-sm text-neutral-600 leading-relaxed max-w-xl">
+                            Sorularınız, kalabalık organizasyon talepleriniz veya yol tarifi için bize doğrudan ulaşabilir ya da aşağıdaki harita bağlantısını kullanabilirsiniz.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 bg-neutral-50 border border-neutral-200 rounded-xl">
+                                <div class="flex items-center gap-2 text-brand-black font-bold text-xs uppercase tracking-wider mb-1.5">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    <span>Açık Adres</span>
+                                </div>
+                                <p class="text-sm text-neutral-700 leading-snug">
+                                    Çamlıca, 75. Yıl Cumhuriyet Cd. No:9/bB, 16110 Nilüfer/Bursa
+                                </p>
+                            </div>
+                            <div class="p-4 bg-neutral-50 border border-neutral-200 rounded-xl">
+                                <div class="flex items-center gap-2 text-brand-black font-bold text-xs uppercase tracking-wider mb-1.5">
+                                    <i data-lucide="clock" class="w-4 h-4"></i>
+                                    <span>Açılış &amp; Kapanış</span>
+                                </div>
+                                <p class="text-sm font-bold text-brand-black">Her Gün: 09.00 – 02.00</p>
+                                <a href="tel:+905400837727" class="text-sm text-neutral-700 underline hover:text-brand-black mt-1 inline-block">+90 540 083 77 27</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col gap-3">
+                        <a href="https://www.google.com/maps/place/Terra's+%C3%87aml%C4%B1ca/@40.1978357,28.9598994,16z/data=!4m10!1m2!2m1!1zw4dhbWzEsWNhLCA3NS4gWcSxbCBDdW1odXJpeWV0IENkLiBObzo5L2JCLCAxNjExMCBOaWzDvGZlci9CdXJzYQ!3m6!1s0x14ca1728d5647a83:0x9759046e4f433439!8m2!3d40.1978357!4d28.9689116!15sCkDDh2FtbMSxY2EsIDc1LiBZxLFsIEN1bWh1cml5ZXQgQ2QuIE5vOjkvYkIsIDE2MTEwIE5pbMO8ZmVyL0J1cnNhWj4iPMOnYW1sxLFjYSA3NSB5xLFsIGN1bWh1cml5ZXQgY2Qgbm8gOSBiYiAxNjExMCBuaWzDvGZlciBidXJzYZIBBGNhZmXgAQA!16s%2Fg%2F11m652hhvx?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-4 px-6 bg-brand-black text-white rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-neutral-800 transition flex items-center justify-center gap-3">
+                            <i data-lucide="navigation" class="w-4 h-4"></i>
+                            <span>Google Haritalar'da Yol Tarifi Al</span>
+                        </a>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3.5 px-4 border border-brand-black text-brand-black rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-neutral-100 transition flex items-center justify-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                                <span>Dijital Menü</span>
+                            </a>
+                            <a href="https://www.instagram.com/terrascamlica/" target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3.5 px-4 border border-brand-black text-brand-black rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-neutral-100 transition flex items-center justify-center gap-2">
+                                <i data-lucide="instagram" class="w-4 h-4"></i>
+                                <span>Instagram</span>
+                            </a>
+                        </div>
+                        <a href="tel:+905400837727"
+                           class="w-full py-4 px-6 border border-neutral-300 text-brand-black rounded-xl text-xs font-bold uppercase tracking-widest hover:border-brand-black transition flex items-center justify-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>Hemen Ara: +90 540 083 77 27</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER (KURUMSAL SİYAH ALT BÖLÜM) -->
+        <footer class="bg-brand-black text-white py-16 border-t border-neutral-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-neutral-800">
+                    <!-- Logo Alanı -->
+                    <div>
+                        <div class="brand-logo-slot" data-theme="dark"></div>
+                        <p class="text-sm text-neutral-400 mt-5 leading-relaxed">
+                            Bursa Nilüfer'de her gün 09.00 – 02.00 saatleri arasında seçkin lezzetler ve özel davetleriniz için hizmetinizdeyiz.
+                        </p>
+                        <div class="mt-5 flex items-center gap-3">
+                            <a href="https://www.instagram.com/terrascamlica/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-neutral-700 text-xs font-medium text-neutral-200 hover:border-white hover:text-white transition">
+                                <i data-lucide="instagram" class="w-4 h-4"></i>
+                                <span>@terrascamlica</span>
+                            </a>
+                            <a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-neutral-700 text-xs font-medium text-neutral-200 hover:border-white hover:text-white transition">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                                <span>Dijital Menü</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Resmi İletişim & Adres -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-neutral-300 mb-4">İletişim &amp; Adres</h4>
+                        <ul class="space-y-3 text-sm text-neutral-300">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-white shrink-0 mt-1"></i>
+                                <a href="https://www.google.com/maps/place/Terra's+%C3%87aml%C4%B1ca/@40.1978357,28.9598994,16z/data=!4m10!1m2!2m1!1zw4dhbWzEsWNhLCA3NS4gWcSxbCBDdW1odXJpeWV0IENkLiBObzo5L2JCLCAxNjExMCBOaWzDvGZlci9CdXJzYQ!3m6!1s0x14ca1728d5647a83:0x9759046e4f433439!8m2!3d40.1978357!4d28.9689116!15sCkDDh2FtbMSxY2EsIDc1LiBZxLFsIEN1bWh1cml5ZXQgQ2QuIE5vOjkvYkIsIDE2MTEwIE5pbMO8ZmVyL0J1cnNhWj4iPMOnYW1sxLFjYSA3NSB5xLFsIGN1bWh1cml5ZXQgY2Qgbm8gOSBiYiAxNjExMCBuaWzDvGZlciBidXJzYZIBBGNhZmXgAQA!16s%2Fg%2F11m652hhvx?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                                    Çamlıca, 75. Yıl Cumhuriyet Cd. No:9/bB, 16110 Nilüfer/Bursa
+                                </a>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="phone" class="w-4 h-4 text-white shrink-0"></i>
+                                <a href="tel:+905400837727" class="hover:underline">+90 540 083 77 27</a>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-white shrink-0"></i>
+                                <span>Her Gün: 09.00 – 02.00</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hızlı Erişim -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-neutral-300 mb-4">Hızlı Erişim</h4>
+                        <ul class="space-y-2.5 text-sm text-neutral-400">
+                            <li><a href="#hakkimizda" class="hover:text-white transition">Kurumsal Hakkımızda</a></li>
+                            <li><a href="#deneyimler" class="hover:text-white transition">Hizmet Konseptlerimiz</a></li>
+                            <li><a href="https://menucebimde.com/?menuid=04JWSQ" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Dijital Menü (MenuCebimde)</a></li>
+                            <li><a href="#rezervasyon" class="hover:text-white transition">Online Rezervasyon</a></li>
+                            <li><a href="https://www.instagram.com/terrascamlica/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram (@terrascamlica)</a></li>
+                            <li><a href="#iletisim" class="hover:text-white transition">Konum &amp; Yol Tarifi</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
+                    <p>&copy; 2026 Terra's Çamlıca Kafe &amp; Restaurant. Tüm Hakları Saklıdır.</p>
+                    <p>Nilüfer / Bursa</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MÜŞTERİ BAŞARILI REZERVASYON MODALI                                   -->
+    <!-- ===================================================================== -->
+    <div id="customer-success-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border-2 border-brand-black rounded-2xl max-w-md w-full p-8 text-center shadow-2xl">
+            <div class="w-14 h-14 bg-brand-black text-white rounded-full flex items-center justify-center mx-auto mb-5">
+                <i data-lucide="check" class="w-7 h-7"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">Talebiniz İletildi</span>
+            <h3 class="font-display text-3xl font-bold text-brand-black mt-1">Rezervasyonunuz Alındı</h3>
+            <p class="text-sm text-neutral-600 mt-3 leading-relaxed">
+                Sayın <strong id="modal-cust-name" class="text-brand-black"></strong>, rezervasyon talebiniz Terra's Çamlıca ekibine iletilmiştir. En kısa sürede sizinle iletişime geçilecektir.
+            </p>
+            <div class="my-6 p-4 bg-neutral-50 border border-neutral-200 rounded-xl text-left space-y-2 text-xs">
+                <div class="flex justify-between">
+                    <span class="text-neutral-500">Rezervasyon Kodu:</span>
+                    <span id="modal-cust-code" class="font-bold text-brand-black">#TRC-000</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-neutral-500">İçerik:</span>
+                    <span id="modal-cust-content" class="font-semibold text-brand-black">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-neutral-500">Tarih &amp; Saat:</span>
+                    <span id="modal-cust-datetime" class="font-semibold text-brand-black">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-neutral-500">Kişi Sayısı:</span>
+                    <span id="modal-cust-guests" class="font-semibold text-brand-black">-</span>
+                </div>
+            </div>
+            <div>
+                <button onclick="closeSuccessModal()" class="w-full py-3.5 bg-brand-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition">
+                    Tamam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BİLDİRİM TOAST -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-brand-black text-white px-5 py-3.5 rounded-xl shadow-xl border border-neutral-700 text-xs font-medium flex items-center gap-3">
+        <i data-lucide="info" class="w-4 h-4"></i>
+        <span id="toast-message">İşlem tamamlandı.</span>
+    </div>
+
+    <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
+    <script>
+        const STORAGE_KEY = 'terras_camlica_reservations_v2';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBrandLogos();
+            setDefaultFormDate();
+            initTerraceMotionCanvas();
+            lucide.createIcons();
+        });
+
+        // Seçilen yerel videoyu (ör. WhatsApp Video 2026-12-02) anında vitrinde oynatır
+        function loadLocalShowcaseVideo(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const videoEl = document.getElementById('showcase-video');
+            const canvasEl = document.getElementById('terrace-motion-canvas');
+            const objectUrl = URL.createObjectURL(file);
+            videoEl.src = objectUrl;
+            videoEl.classList.remove('hidden');
+            if (canvasEl) canvasEl.classList.add('hidden');
+            videoEl.play().catch(() => {});
+            showToast('Mekan videonuz vitrine yüklendi ve oynatılıyor.');
+        }
+
+        // Harici video linkleri önizleme sandbox'ında engellendiğinde kesintisiz sinematik hareket sağlar
+        function initTerraceMotionCanvas() {
+            const canvas = document.getElementById('terrace-motion-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = canvas.offsetWidth || 500;
+            let height = canvas.height = canvas.offsetHeight || 500;
+
+            window.addEventListener('resize', () => {
+                if (!canvas.offsetWidth) return;
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            });
+
+            // Teras ışık partikülleri ve Bursa ufuk çizgisi atmosferi
+            const lights = Array.from({ length: 28 }, (_, i) => ({
+                x: (i / 28) * width,
+                y: height * (0.18 + Math.sin(i * 0.45) * 0.06),
+                r: 2 + (i % 3),
+                phase: i * 0.7
+            }));
+
+            const embers = Array.from({ length: 35 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -0.2 - Math.random() * 0.45,
+                size: 1 + Math.random() * 2.2,
+                alpha: 0.15 + Math.random() * 0.5
+            }));
+
+            let t = 0;
+            function animate() {
+                t += 0.015;
+                // Monokrom gökyüzü ve ufuk gradyanı
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+                skyGrad.addColorStop(0, '#090909');
+                skyGrad.addColorStop(0.48, '#262626');
+                skyGrad.addColorStop(0.65, '#404040');
+                skyGrad.addColorStop(1, '#050505');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Ufukta yumuşak parlayan güneş/ay halesi
+                const sunY = height * (0.48 + Math.sin(t * 0.3) * 0.02);
+                const sunGrad = ctx.createRadialGradient(width * 0.52, sunY, 5, width * 0.52, sunY, width * 0.45);
+                sunGrad.addColorStop(0, 'rgba(255,255,255,0.42)');
+                sunGrad.addColorStop(0.4, 'rgba(210,210,210,0.12)');
+                sunGrad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = sunGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Uzak Uludağ / Bursa silüeti (yavaş paralaks hareketi)
+                ctx.fillStyle = '#141414';
+                ctx.beginPath();
+                ctx.moveTo(0, height);
+                for (let x = 0; x <= width; x += 20) {
+                    const ridge = Math.sin(x * 0.006 + t * 0.15) * 22 + Math.cos(x * 0.014 - t * 0.1) * 12;
+                    ctx.lineTo(x, height * 0.55 + ridge);
+                }
+                ctx.lineTo(width, height);
+                ctx.closePath();
+                ctx.fill();
+
+                // Teras üstü asılı ampul dizisi (hafif rüzgar salınımı)
+                ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                lights.forEach((l, idx) => {
+                    const lx = ((l.x + t * 8) % (width + 40)) - 20;
+                    const ly = height * 0.18 + Math.sin((lx / width) * Math.PI) * 38 + Math.sin(t + l.phase) * 3;
+                    if (idx === 0) ctx.moveTo(lx, ly);
+                    else ctx.lineTo(lx, ly);
+                });
+                ctx.stroke();
+
+                lights.forEach(l => {
+                    const lx = ((l.x + t * 8) % (width + 40)) - 20;
+                    const ly = height * 0.18 + Math.sin((lx / width) * Math.PI) * 38 + Math.sin(t + l.phase) * 3;
+                    const pulse = 0.65 + Math.sin(t * 2.2 + l.phase) * 0.35;
+                    const glow = ctx.createRadialGradient(lx, ly, 1, lx, ly, l.r * 7);
+                    glow.addColorStop(0, `rgba(255,255,255,${0.9 * pulse})`);
+                    glow.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(lx, ly, l.r * 7, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Süzülen ışık partikülleri
+                embers.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < 0) {
+                        p.y = height;
+                        p.x = Math.random() * width;
+                    }
+                    ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Kurumsal Tipografik Wordmark Logo Oluşturucu (Videodaki Orijinal Terra's | Çamlıca Stili)
+        function renderBrandLogos() {
+            document.querySelectorAll('.brand-logo-slot').forEach(slot => {
+                const isDark = slot.dataset.theme === 'dark';
+                const isCompact = slot.dataset.compact === 'true';
+
+                const textColor = isDark ? 'text-white' : 'text-brand-black';
+                const dividerColor = isDark ? 'bg-white' : 'bg-brand-black';
+                const fontSize = isCompact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-[28px]';
+                const barHeight = isCompact ? 'h-6' : 'h-8';
+
+                slot.innerHTML = `
+                    <div class="inline-flex items-center justify-center gap-3 select-none">
+                        <span class="font-display ${fontSize} font-medium tracking-[0.02em] leading-none ${textColor}">Terra’s</span>
+                        <span class="w-[1.5px] ${barHeight} ${dividerColor}"></span>
+                        <span class="font-display ${fontSize} font-medium tracking-[0.02em] leading-none ${textColor}">Çamlıca</span>
+                    </div>
+                `;
+            });
+        }
+
+        function setDefaultFormDate() {
+            const dateInput = document.getElementById('resDate');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+        }
+
+        function selectConceptAndScroll(conceptValue) {
+            const radios = document.querySelectorAll('input[name="content"]');
+            radios.forEach(r => {
+                if (r.value === conceptValue) r.checked = true;
+            });
+            const formSection = document.getElementById('rezervasyon');
+            if (formSection) formSection.scrollIntoView({ behavior: 'smooth' });
+            showToast(`"${conceptValue}" seçeneği formda işaretlendi.`);
+        }
+
+        function handleReservationSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const fullName = form.fullName.value.trim();
+            const phone = form.phone.value.trim();
+            const date = form.resDate.value;
+            const time = form.resTime.value;
+            const guests = form.guestCount.value;
+            const content = form.querySelector('input[name="content"]:checked').value;
+            const notes = form.notes.value.trim();
+
+            const newCode = 'TRC-' + (100 + Math.floor(Math.random() * 900));
+
+            // Gelen rezervasyon kaydını ayrı admin uygulaması/veritabanı için hazır yapıda saklar
+            try {
+                const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                existing.unshift({
+                    id: newCode,
+                    fullName,
+                    phone,
+                    date,
+                    time,
+                    guests,
+                    content,
+                    notes,
+                    status: 'Beklemede',
+                    createdAt: new Date().toISOString()
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+            } catch (e) {
+                console.error(e);
+            }
+
+            document.getElementById('modal-cust-name').textContent = fullName;
+            document.getElementById('modal-cust-code').textContent = '#' + newCode;
+            document.getElementById('modal-cust-content').textContent = content;
+            document.getElementById('modal-cust-datetime').textContent = `${formatDateTR(date)} — ${time}`;
+            document.getElementById('modal-cust-guests').textContent = guests;
+
+            document.getElementById('customer-success-modal').classList.remove('hidden');
+            form.reset();
+            setDefaultFormDate();
+            lucide.createIcons();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('customer-success-modal').classList.add('hidden');
+        }
+
+        function formatDateTR(dateStr) {
+            if (!dateStr) return '-';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}.${parts[1]}.${parts[0]}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
